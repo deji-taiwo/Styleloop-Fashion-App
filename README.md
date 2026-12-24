@@ -3,7 +3,7 @@
 A personalized outfit feed that explains itself — and connects to
 the closet you already own.
 
-[Live demo](https://taiwoayodeji.github.io/Styleloop-Fashion-App/) · [Portfolio case study](https://taiwoayodeji.github.io/)
+[Live demo](https://deji-taiwo.github.io/Styleloop-Fashion-App/) · [Portfolio case study](https://deji-taiwo.github.io/)
 
 ## Problem
 Generic fashion feeds don't convert or retain; personalization is
@@ -29,4 +29,4 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server
 ```
 
-Built by Ayodeji Taiwo — Product Owner & Product Manager | Design-Led.
+Built by Deji Taiwo — Product Owner & Product Manager | Design-Led.
