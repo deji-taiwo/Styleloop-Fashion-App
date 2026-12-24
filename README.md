@@ -3,7 +3,7 @@
 A personalized outfit feed that explains itself — and connects to
 the closet you already own.
 
-[Live demo](https://taiwoayodeji.github.io/Styleloop-Fashion-App/) · [Portfolio case study](https://muse.ai/s/portfolio-website-xpxx6xhxxnqxdbzxl/9QwUp22UAIGxINuoy-nEdXB322obtsU27erAl9Q9TOc)
+[Live demo](https://taiwoayodeji.github.io/Styleloop-Fashion-App/) · [Portfolio case study](https://taiwoayodeji.github.io/)
 
 ## Problem
 Generic fashion feeds don't convert or retain; personalization is
