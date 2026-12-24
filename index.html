@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>StyleLoop — Fashion Discovery &amp; Styling</title>
+<meta name="description" content="StyleLoop is a fashion discovery and styling app whose feed learns from every like, save, and skip — and shows why each piece is ranked where it is. A flagship product by Ayodeji Taiwo, Product Owner &amp; Product Manager | Design-Led, Dallas, TX.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav aria-label="StyleLoop">
+  <div class="nav-in">
+    <a class="wordmark" href="#top">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#d81b60" stroke-width="2.6" stroke-dasharray="52 14" stroke-linecap="round" transform="rotate(-40 13 13)"/><path d="M21.5 3.5l1.2 4.6-4.6-1.2z" fill="#d81b60"/></svg>
+      StyleLoop
+    </a>
+    <div class="nav-links">
+      <a href="#app">Style quiz</a>
+      <a href="#feed">Feed</a>
+      <a href="#builder">Outfit builder</a>
+      <a href="#wardrobe">Wardrobe</a>
+      <a href="#story">Product story</a>
+      <a class="nav-cta" href="#app">Start the quiz</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="pill">Flagship 05 · Consumer mobile · Evolves Racksuem</span>
+  <h1>A feed that learns your style — <span class="serif">and shows its work.</span></h1>
+  <p class="lede">Shoppers drown in generic catalogs, personalization is a black box, and nothing connects to what they already own — so discovery neither converts nor retains. StyleLoop starts with a 60-second style quiz, ranks every piece with a visible “why you’re seeing this,” and turns saves into outfits and a wardrobe that keeps suggesting the next look.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#app">Take the style quiz</a>
+    <a class="btn btn-ghost" href="#story">Read the product story</a>
+  </div>
+  <div class="hero-meta">
+    <div><b>North Star</b><span>Weekly styled outfits saved</span></div>
+    <div><b>Personalization MVP</b><span>Quiz profile + like / save / skip weights</span></div>
+    <div><b>Retention loop</b><span>Wardrobe pairs + weekly drop + streak</span></div>
+    <div><b>Status</b><span>Interactive prototype · sample catalog, labeled</span></div>
+  </div>
+</header>
+
+<section id="app">
+  <div class="sec-head">
+    <p class="eyebrow">01 · Onboarding</p>
+    <h2>Sixty seconds to a style profile.</h2>
+    <p class="sec-sub">Four questions — vibe, colors, budget, occasions — seed the ranking before a single swipe. That is the cold-start answer: explicit taste first, behavior refines it after. Answer below and watch the feed re-rank.</p>
+  </div>
+  <div class="wrap app-grid">
+    <div class="phone" aria-label="Style quiz and profile">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <div id="quizBox"></div>
+      <div id="profileBox" hidden></div>
+      <div class="loop-log">
+        <h4>Personalization loop · this session</h4>
+        <ul id="loopLog"><li class="empty">Like, save, or skip a piece and the profile updates here — then the feed re-ranks.</li></ul>
+      </div>
+    </div>
+
+    <div id="feed">
+      <div class="feed-tools">
+        <div>
+          <h3 style="margin:0;font-size:20px;letter-spacing:-.01em">Your feed</h3>
+          <span class="sample-note" id="feedNote">Ranked for your starter profile · sample catalog, illustrative prices · no real brands</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="seg" role="group" aria-label="Why reasons toggle">
+          <button type="button" id="whyOn" aria-pressed="true">Why reasons on</button>
+          <button type="button" id="whyOff" aria-pressed="false">Off</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-small" id="resetDemo">Reset demo</button>
+      </div>
+      <div class="filter-chips" id="occFilters" role="group" aria-label="Filter by occasion"></div>
+      <div class="feed-grid" id="feedGrid"></div>
+      <p class="sample-note" style="margin-top:14px">Match score = vibe + color + occasion + budget fit + learned weights from your likes, saves, and skips. It is a transparent rules-based MVP, not a trained model — the product story below explains why that is the right first version.</p>
+    </div>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="sec-head">
+    <p class="eyebrow">02 · Outfit builder</p>
+    <h2>Saves become <span class="serif">looks,</span> not a graveyard.</h2>
+    <p class="sec-sub">Tap a slot, pick from your saved pieces first (suggestions fill the gaps), and see total price, completeness, and style coherence update live. Saving a look is the North Star event — try it.</p>
+  </div>
+  <div class="wrap builder-grid">
+    <div>
+      <div class="slots" id="slots"></div>
+      <div class="card tray" id="tray" hidden></div>
+    </div>
+    <aside class="card summary" aria-label="Outfit summary">
+      <h3>Look summary</h3>
+      <div class="kv"><span>Pieces</span><b id="sumPieces">0 of 5 slots</b></div>
+      <div class="kv"><span>Total price</span><b id="sumTotal">$0</b></div>
+      <div class="kv"><span>From your wardrobe</span><b id="sumOwned">0 pieces</b></div>
+      <div style="padding:12px 0 2px">
+        <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:var(--muted)">Completeness</span><b class="num" id="sumComplete">0%</b></div>
+        <div class="meter" aria-hidden="true"><i id="completeBar" style="width:0%"></i></div>
+        <p class="sample-note" id="completeHint" style="margin:4px 0 0">A complete look needs a top (or dress), bottom, and shoes. Layer and accessory are polish.</p>
+      </div>
+      <div class="kv"><span>Style coherence</span><b id="sumCoherence">—</b></div>
+      <div class="kv" style="border-bottom:0"><span>Budget check</span><b id="sumBudget">—</b></div>
+      <button type="button" class="btn btn-primary" id="saveLook" style="width:100%;justify-content:center;margin-top:16px" disabled>Save this look</button>
+      <ul class="looks" id="looksList"><li class="muted">No looks saved yet this session. Your first saved look starts the weekly count.</li></ul>
+    </aside>
+  </div>
+</section>
+
+<section id="wardrobe">
+  <div class="sec-head">
+    <p class="eyebrow">03 · Wardrobe &amp; retention</p>
+    <h2>What you own suggests <span class="serif">what’s next.</span></h2>
+    <p class="sec-sub">The loop closes here: saved pieces generate “pairs with what you own” suggestions, a weekly drop gives a reason to return, and a styling streak rewards the habit — all previewed with session data.</p>
+  </div>
+  <div class="wrap">
+    <div class="ward-grid">
+      <div class="card panel">
+        <h3>Your wardrobe</h3>
+        <p class="sub" id="wardSub">Pieces you save from the feed land here and feed the builder and pairing suggestions.</p>
+        <div class="saved-grid" id="savedGrid"></div>
+        <h3 style="margin-top:26px">Pairs with what you own</h3>
+        <p class="sub" id="pairSub">Save a piece and StyleLoop suggests complements — different slot, shared vibe or palette.</p>
+        <div id="pairList"></div>
+      </div>
+      <div>
+        <div class="card panel" style="margin-bottom:22px">
+          <h3>Weekly styled outfits saved</h3>
+          <p class="sub">The North Star, counted live in this session. Target preview: 3 looks a week for an engaged stylist-shopper.</p>
+          <p class="ns-big"><span id="nsCount">0</span> <small>/ 3 this week (session)</small></p>
+          <div class="meter" aria-hidden="true"><i id="nsBar" style="width:0%;background:var(--rose)"></i></div>
+          <p class="sample-note" id="nsHint" style="margin:6px 0 0">Save a look in the builder to move this.</p>
+        </div>
+        <div class="card panel" style="margin-bottom:22px">
+          <h3>Friday drop · preview</h3>
+          <p class="sub">Three pieces matched to your profile, refreshed weekly. Scarcity is honest: it is a cadence, not a fake countdown.</p>
+          <div class="drop-items" id="dropItems"></div>
+          <button type="button" class="btn btn-ghost btn-small" id="notifyBtn" aria-pressed="false">Notify me Friday</button>
+          <span class="sample-note" id="notifyNote" style="margin-left:8px"></span>
+        </div>
+        <div class="card panel">
+          <h3>Styling streak</h3>
+          <p class="sub">One styled action a day — a save, a look, a check-in. Forgiving by design: a missed day pauses, never resets to zero in the MVP.</p>
+          <div class="streak" id="streakRow"></div>
+          <button type="button" class="btn btn-primary btn-small" id="checkIn">Check in today</button>
+          <span class="sample-note" id="streakNote" style="margin-left:8px">Sample week shown; today is outlined.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="sec-head">
+    <p class="eyebrow">04 · Product story</p>
+    <h2>The thinking behind the loop.</h2>
+    <p class="sec-sub">StyleLoop evolves Racksuem — a fashion app concept — into a full product case: personalization you can inspect, a retention loop tied to a North Star, and experiments with guardrails. All metrics below are targets and hypotheses, not results; there are no invented users.</p>
+  </div>
+  <div class="wrap">
+    <div class="story-grid" style="margin-bottom:16px">
+      <article class="card story-card">
+        <h3>The problem</h3>
+        <p>Mobile fashion discovery is a generic infinite feed. Shoppers scroll past hundreds of pieces that are not their vibe, not their palette, and not their budget — then leave. When personalization exists, it is opaque (“because you viewed…”), so users cannot correct it. And nothing connects a new piece to the wardrobe at home, so even a good find feels like a gamble.</p>
+        <p><b>Result:</b> low save rate, weak repeat visits, and returns when pieces do not work with anything owned.</p>
+      </article>
+      <article class="card story-card">
+        <h3>Personas</h3>
+        <ul>
+          <li><b>Maya, 27 — the intentional scroller.</b> Shops on her phone in short sessions, saves more than she buys, wants a feed that “gets” her minimal-tailored taste without endless filtering.</li>
+          <li><b>Jordan, 23 — the occasion dresser.</b> Arrives with an event (“date night Friday”), needs a complete look fast, and abandons when pieces do not combine.</li>
+          <li><b>Supply, later:</b> independent stylists and brands who publish looks and drops once demand-side retention is proven.</li>
+        </ul>
+      </article>
+      <article class="card story-card">
+        <h3>Jobs to be done</h3>
+        <ul>
+          <li>“When I open the app, show me pieces in <b>my</b> style so I do not have to filter a generic catalog.”</li>
+          <li>“When I save a piece, show me <b>what it pairs with</b> — including what I already own — so I can picture the outfit.”</li>
+          <li>“When I have an occasion, help me assemble a <b>complete look within budget</b> in one session.”</li>
+          <li>“Give me a reason to come back weekly that is about <b>my wardrobe</b>, not a sale blast.”</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card story-card" style="margin-bottom:16px">
+      <h3>Retention loop</h3>
+      <p>Each step produces the input for the next; the loop, not notifications alone, is the retention mechanic.</p>
+      <div class="loop-diagram" aria-label="Retention loop diagram">
+        <div class="loop-step"><b>1 · Style quiz</b><span>Explicit taste seeds the profile — no cold, generic first feed.</span></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><b>2 · Ranked feed</b><span>Every card explains itself; like / save / skip refines weights visibly.</span></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><b>3 · Outfit builder</b><span>Saves combine into looks — the North Star event.</span></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><b>4 · Wardrobe pairs</b><span>Owned pieces suggest the next piece, raising basket confidence.</span></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><b>5 · Weekly drop + streak</b><span>A Friday cadence and a forgiving streak bring her back to step 2.</span></div>
+      </div>
+      <p style="margin-top:14px"><b>North Star: weekly styled outfits saved.</b> It captures real styling value (not vanity scrolls), predicts purchase intent better than likes, and is hard to game. Input metrics: quiz completion, save rate per session, builder start rate, pairs click-through, drop open rate. Guardrails: skip rate, hide/report rate, return rate, notification opt-outs.</p>
+    </article>
+
+    <div class="card table-card" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Personalization MVP</th><th>How it works in v1</th><th>Why this first</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Layer"><b>Cold start: quiz profile</b></td><td data-l="How">Vibe, palette, budget band, and occasions become starting weights before any behavior exists. Skippable, editable anytime.</td><td data-l="Why">Solves the empty-profile problem with explicit taste instead of popularity defaults.</td></tr>
+          <tr><td data-l="Layer"><b>Transparent rules ranking</b></td><td data-l="How">Score = vibe + color + occasion + budget fit + learned weights. Every card shows its top reasons; users can toggle reasons off (try it in the feed).</td><td data-l="Why">Debuggable, explainable, and correctable — trust before ML. A model earns its place only after labeled save/skip data exists.</td></tr>
+          <tr><td data-l="Layer"><b>Behavioral refinement</b></td><td data-l="How">Like +small weight, save +larger, skip −small on that piece’s vibe/palette. Weights decay over time so taste can drift.</td><td data-l="Why">Saves are the strongest intent signal; skips are noisy, so they count least.</td></tr>
+          <tr><td data-l="Layer"><b>Wardrobe-aware pairing</b></td><td data-l="How">Suggestions must complement an owned/saved slot and share vibe or palette — never just “similar items.”</td><td data-l="Why">Attacks the “nothing to wear it with” return driver directly.</td></tr>
+          <tr><td data-l="Layer"><b>Exploration slot</b></td><td data-l="How">Roughly 1 in 8 cards is a deliberate stretch pick, labeled as such, to prevent a filter bubble.</td><td data-l="Why">Pure exploitation narrows taste and kills discovery — the product’s core promise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card table-card" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Experiment</th><th>Hypothesis</th><th>Primary metric</th><th>Guardrails</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Experiment"><b>A · Quiz length</b><br>4 questions vs 8 (adds fit, sizes, brands)</td><td data-l="Hypothesis">A shorter quiz raises completion enough to outweigh thinner profiles; behavior closes the gap within one session.</td><td data-l="Primary">D7 retention proxy: return + ≥1 save within 7 days</td><td data-l="Guardrails">Quiz completion rate, first-session save rate, profile edit rate</td></tr>
+          <tr><td data-l="Experiment"><b>B · “Why” reasons on / off</b><br>(toggle it live in the feed above)</td><td data-l="Hypothesis">Visible reasons build trust and teach the profile faster, lifting saves per session.</td><td data-l="Primary">Save rate per session; D7 retention proxy as secondary</td><td data-l="Guardrails">Skip rate, time-to-first-save, hide/report rate</td></tr>
+          <tr><td data-l="Experiment"><b>C · Weekly drop cadence</b><br>Friday drop vs always-on “new for you”</td><td data-l="Hypothesis">A named weekly moment creates a return habit; always-on dilutes urgency and trains ignoring.</td><td data-l="Primary">Weekly styled outfits saved (North Star)</td><td data-l="Guardrails">Notification opt-out, drop open rate, unsubscribe</td></tr>
+        </tbody>
+      </table>
+      <p class="sample-note" style="padding:4px 2px 12px">Experiments run sequentially, not stacked, with pre-registered primary metrics and minimum detectable effects set from baseline save-rate variance once real traffic exists. No results are claimed here.</p>
+    </div>
+
+    <div class="story-grid" style="margin-bottom:16px">
+      <article class="card story-card">
+        <h3>MVP scope — in</h3>
+        <ul>
+          <li>Style quiz + editable profile with visible taste weights</li>
+          <li>Ranked feed with why-reasons and like / save / skip learning</li>
+          <li>Outfit builder from saved pieces, with price + completeness</li>
+          <li>Wardrobe with pairs-with-owned suggestions</li>
+          <li>Weekly drop + forgiving streak</li>
+          <li>Size/fit preferences stored from day one, even before fit ranking ships</li>
+        </ul>
+      </article>
+      <article class="card story-card">
+        <h3>MVP scope — deliberately out</h3>
+        <ul>
+          <li>Checkout and payments (deep-link to retailer; prove styling value first)</li>
+          <li>Social feed, follows, comments (retention before community)</li>
+          <li>Stylist/brand supply tools (demand first, supply follows)</li>
+          <li>Trained ML ranking (rules until labeled data justifies it)</li>
+          <li>AR try-on and body scanning (high cost, unproven lift)</li>
+        </ul>
+      </article>
+      <article class="card story-card">
+        <h3>Risks &amp; mitigations</h3>
+        <ul>
+          <li><b>Filter bubble:</b> labeled exploration slot + taste-weight decay.</li>
+          <li><b>Size inclusivity:</b> catalog and imagery standards across sizes from launch; never rank by body type.</li>
+          <li><b>Streak guilt:</b> pause-not-reset streaks; no loss-framed notifications.</li>
+          <li><b>Affiliate bias:</b> ranking inputs exclude commission; disclosed in-app.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="road" style="margin-bottom:16px">
+      <article class="card story-card"><span class="phase">Phase 1 · MVP</span><h3>Prove the loop</h3><p>Quiz, transparent feed, builder, wardrobe pairs, weekly drop. Exit gate: D7 retention proxy and save rate beat a generic-feed control in Experiment B.</p></article>
+      <article class="card story-card"><span class="phase">Phase 2 · Deepen</span><h3>Fit &amp; occasion intelligence</h3><p>Size/fit-aware ranking, occasion calendars (“date night Friday” briefs), price-drop alerts on saved pieces, learned ranking model trained on save/skip labels.</p></article>
+      <article class="card story-card"><span class="phase">Phase 3 · Supply</span><h3>Stylists &amp; brands</h3><p>Stylist-published looks, brand drops matched to profiles, shoppable checkout, and a creator revenue share — added only once demand-side retention is durable.</p></article>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Target metric (hypothesis, not a result)</th><th>Target</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Metric"><b>Quiz completion</b></td><td data-l="Target">≥ 70% of new installs</td><td data-l="Why">Cold-start quality gates everything downstream.</td></tr>
+          <tr><td data-l="Metric"><b>First-session save rate</b></td><td data-l="Target">≥ 35% save ≥ 1 piece</td><td data-l="Why">Earliest signal the feed “gets” the user.</td></tr>
+          <tr><td data-l="Metric"><b>Weekly styled outfits saved</b></td><td data-l="Target">≥ 2 per weekly active user</td><td data-l="Why">The North Star — styling value, not scrolling.</td></tr>
+          <tr><td data-l="Metric"><b>D7 retention proxy</b></td><td data-l="Target">Return + save within 7 days, +5 pts vs generic feed</td><td data-l="Why">Primary readout for Experiments A and B.</td></tr>
+          <tr><td data-l="Metric"><b>Pairs click-through</b></td><td data-l="Target">≥ 12% of wardrobe views</td><td data-l="Why">Proves wardrobe-awareness, the differentiator.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>StyleLoop</b> — flagship 05 of five, evolving the Racksuem fashion concept.<br>
+      Built by <b>Ayodeji Taiwo</b>, Product Owner &amp; Product Manager | Design-Led · Dallas, TX
+    </div>
+    <div>
+      GitHub: <a href="https://github.com/taiwoayodeji" target="_blank" rel="noopener">github.com/taiwoayodeji</a><br>
+      Repo <b>styleloop-fashion-app</b> — planned, not yet published.<br>
+      <span class="sample-note">Sample catalog with illustrative prices. No real brands, users, or results are claimed.</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
